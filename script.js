@@ -5,6 +5,32 @@ const navigationSections = navigationLinks
   .map((link) => document.getElementById(link.hash.slice(1)))
   .filter(Boolean);
 
+const scrollProgress = document.querySelector(".scroll-progress");
+
+if (scrollProgress) {
+  let progressFrame = 0;
+
+  const updateScrollProgress = () => {
+    if (progressFrame) return;
+
+    progressFrame = window.requestAnimationFrame(() => {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollableHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+          : 0;
+
+      scrollProgress.style.transform = `scaleX(${progress})`;
+      progressFrame = 0;
+    });
+  };
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+  window.addEventListener("resize", updateScrollProgress);
+  updateScrollProgress();
+}
+
 function setCurrentSection(sectionId) {
   navigationLinks.forEach((link) => {
     if (link.hash === `#${sectionId}`) {
@@ -59,7 +85,7 @@ if (!motionPreference || !motionPreference.matches) {
 
   if ("IntersectionObserver" in window) {
     const revealTargets = document.querySelectorAll(
-      ".content-section > h2, .exhibit-plate, .reflection-panel, .analysis-lens, .comparison-section, .reference-list"
+      ".portfolio-overview, .content-section > .section-heading, .exhibit-plate, .reflection-panel, .analysis-lens, .comparison-section, .reference-list"
     );
 
     const revealObserver = new IntersectionObserver(

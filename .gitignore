@@ -1,0 +1,17 @@
+# AI & Agent folders
+.agent/
+.agents/
+.claude/
+.gemini/
+.impeccable/
+tasks/
+
+# Internal planning / AI spec docs
+DESIGN.md
+PRODUCT.md
+SPEC.md
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
